@@ -1,0 +1,101 @@
+{
+  "scenarios": [
+    {
+      "name": "Kota Lama Santai",
+      "description": "6 destinasi, jam buka-tutup longgar, tanpa prasyarat. Contoh dasar TSPTW.",
+      "world": [28, 20],
+      "start": {"name": "Hotel", "x": 3, "y": 16},
+      "depart": "07:30",
+      "speed_kmh": 30.0,
+      "road_factor": 1.3,
+      "destinations": [
+        {"name": "Museum Sejarah", "x": 14, "y": 5, "open": "09:00", "close": "16:00", "duration": 90},
+        {"name": "Tugu Pahlawan", "x": 6, "y": 10, "open": "08:00", "close": "17:00", "duration": 45},
+        {"name": "Taman Kota", "x": 20, "y": 12, "open": "08:00", "close": "18:00", "duration": 60},
+        {"name": "Masjid Agung", "x": 10, "y": 15, "open": "08:00", "close": "17:00", "duration": 30},
+        {"name": "Pasar Seni", "x": 22, "y": 5, "open": "09:00", "close": "17:00", "duration": 75},
+        {"name": "Pantai Utara", "x": 25, "y": 18, "open": "08:00", "close": "17:30", "duration": 90}
+      ]
+    },
+    {
+      "name": "Rute Wajib Urut",
+      "description": "Ada batasan urutan kunjungan: Makan Siang harus setelah Taman Kota, Galeri harus setelah Museum Sejarah, dan Pasar Seni setelah Makan Siang.",
+      "world": [28, 20],
+      "start": {"name": "Hotel", "x": 4, "y": 17},
+      "depart": "07:00",
+      "speed_kmh": 30.0,
+      "road_factor": 1.3,
+      "destinations": [
+        {"name": "Museum Sejarah", "x": 13, "y": 6, "open": "08:00", "close": "15:00", "duration": 75},
+        {"name": "Taman Kota", "x": 19, "y": 11, "open": "08:00", "close": "14:00", "duration": 45},
+        {"name": "Makan Siang", "x": 15, "y": 13, "open": "11:00", "close": "14:00", "duration": 60, "prereq": ["Taman Kota"]},
+        {"name": "Galeri Seni", "x": 21, "y": 6, "open": "09:00", "close": "16:00", "duration": 60, "prereq": ["Museum Sejarah"]},
+        {"name": "Pasar Seni", "x": 24, "y": 10, "open": "12:00", "close": "17:00", "duration": 45, "prereq": ["Makan Siang"]},
+        {"name": "Masjid Agung", "x": 8, "y": 12, "open": "08:00", "close": "16:00", "duration": 30}
+      ]
+    },
+    {
+      "name": "Jendela Ketat",
+      "description": "7 destinasi dengan jam buka-tutup sempit. Pruning Forward Checking bekerja keras di sini.",
+      "world": [28, 20],
+      "start": {"name": "Hotel", "x": 2, "y": 10},
+      "depart": "08:00",
+      "speed_kmh": 30.0,
+      "road_factor": 1.3,
+      "destinations": [
+        {"name": "Kopi Pagi", "x": 8, "y": 9, "open": "08:20", "close": "09:30", "duration": 45},
+        {"name": "Museum Sejarah", "x": 14, "y": 6, "open": "09:45", "close": "11:45", "duration": 60},
+        {"name": "Taman Kota", "x": 20, "y": 9, "open": "11:30", "close": "13:30", "duration": 60},
+        {"name": "Makan Siang", "x": 16, "y": 13, "open": "12:30", "close": "14:30", "duration": 60},
+        {"name": "Galeri Seni", "x": 22, "y": 15, "open": "14:00", "close": "16:00", "duration": 60},
+        {"name": "Masjid Agung", "x": 9, "y": 14, "open": "14:30", "close": "16:30", "duration": 30},
+        {"name": "Toko Oleh-oleh", "x": 4, "y": 16, "open": "16:00", "close": "17:30", "duration": 30}
+      ]
+    },
+    {
+      "name": "Sore Santai (Jarak vs Waktu)",
+      "description": "Galeri Seni baru buka pukul 13:00. Rute terpendek (objektif jarak) datang lebih awal lalu menunggu; rute tercepat selesai (objektif waktu) mengatur urutan lain.",
+      "world": [28, 20],
+      "start": {"name": "Hotel", "x": 15, "y": 10},
+      "depart": "08:00",
+      "speed_kmh": 30.0,
+      "road_factor": 1.3,
+      "destinations": [
+        {"name": "Taman Kota", "x": 13, "y": 19, "open": "08:00", "close": "16:00", "duration": 45},
+        {"name": "Masjid Agung", "x": 5, "y": 7, "open": "08:00", "close": "16:00", "duration": 45},
+        {"name": "Museum Sejarah", "x": 10, "y": 1, "open": "08:00", "close": "17:00", "duration": 60},
+        {"name": "Galeri Seni", "x": 7, "y": 1, "open": "13:00", "close": "17:00", "duration": 60},
+        {"name": "Alun-alun", "x": 14, "y": 13, "open": "15:00", "close": "17:15", "duration": 45}
+      ]
+    },
+    {
+      "name": "Mustahil (Jendela Terlalu Pendek)",
+      "description": "Durasi Galeri Malam lebih panjang dari jendela buka-tutupnya, jadi rute mustahil ada.",
+      "world": [28, 20],
+      "start": {"name": "Hotel", "x": 3, "y": 16},
+      "depart": "08:00",
+      "speed_kmh": 30.0,
+      "road_factor": 1.3,
+      "destinations": [
+        {"name": "Tugu Pahlawan", "x": 6, "y": 10, "open": "08:00", "close": "17:00", "duration": 45},
+        {"name": "Museum Sejarah", "x": 14, "y": 5, "open": "09:00", "close": "16:00", "duration": 90},
+        {"name": "Galeri Malam", "x": 20, "y": 12, "open": "22:00", "close": "23:00", "duration": 90},
+        {"name": "Taman Kota", "x": 10, "y": 15, "open": "08:00", "close": "18:00", "duration": 60}
+      ]
+    },
+    {
+      "name": "Mustahil (Bentrok Berdua)",
+      "description": "Dua tempat di ujung peta sana-sini sama-sama tutup pukul 09:00, padahal ditempuh lebih dari 1 jam. Masing-masing bisa sendiri-sendiri, tapi tidak bisa berdua.",
+      "world": [28, 20],
+      "start": {"name": "Hotel", "x": 14, "y": 10},
+      "depart": "07:00",
+      "speed_kmh": 30.0,
+      "road_factor": 1.3,
+      "destinations": [
+        {"name": "Pasar Timur", "x": 26, "y": 19, "open": "07:30", "close": "09:00", "duration": 20},
+        {"name": "Pasar Barat", "x": 2, "y": 1, "open": "07:30", "close": "09:00", "duration": 20},
+        {"name": "Taman Kota", "x": 12, "y": 12, "open": "09:00", "close": "17:00", "duration": 60}
+      ]
+    }
+  ]
+}
